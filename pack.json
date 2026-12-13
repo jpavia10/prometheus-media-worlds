@@ -3,6 +3,24 @@
  "repo": "jpavia10/prometheus-media-worlds",
  "base": "https://jpavia10.github.io/prometheus-media-worlds/",
  "about": "World paintings, depth and light maps, district and alternate-world plates, 3D models",
- "updated": "2026-12-12",
- "assets": []
+ "updated": "2026-12-13",
+ "assets": [
+  {
+   "id": "worlds/atlas-exterior-observatory@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's existing AI-generated Prometheus production artwork; provider terms apply",
+   "source": "Byte-identical pilot of the public interim city atlas exterior, original repository commit ad949c33e6cf6261c40150488cd96453a220be55",
+   "variants": [
+    {
+     "quality": "standard",
+     "sha256": "8885fb63f081c64ff317f1b270a873b6919d9e8879a1e279bb966118f9a41865",
+     "bytes": 751748,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/8885fb63f081c64ff317f1b270a873b6919d9e8879a1e279bb966118f9a41865.webp",
+     "width": 1774,
+     "height": 887
+    }
+   ]
+  }
+ ]
 }
