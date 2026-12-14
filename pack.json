@@ -3,7 +3,7 @@
  "repo": "jpavia10/prometheus-media-worlds",
  "base": "https://jpavia10.github.io/prometheus-media-worlds/",
  "about": "World paintings, depth and light maps, district and alternate-world plates, 3D models",
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "assets": [
   {
    "id": "worlds/atlas-exterior-observatory@1",
@@ -19,6 +19,39 @@
      "url": "https://jpavia10.github.io/prometheus-media-worlds/a/8885fb63f081c64ff317f1b270a873b6919d9e8879a1e279bb966118f9a41865.webp",
      "width": 1774,
      "height": 887
+    }
+   ]
+  },
+  {
+   "id": "worlds/atlas-exterior-aether@1",
+   "access": "public",
+   "mime": "image/webp",
+   "license": "Owner's original AI-generated Prometheus artwork, provider terms apply",
+   "source": "Aether courtyard study, 2026-12-13. OpenAI image generation (model identifier unavailable). Four overlapping reference-guided renders of 2090c213c59b9a7452a285b2e47039305f85656e05672230d4720f8898a09a4c, assembled at 3200 x 1600. Full prompt set and raw studies retained with the pilot. Astra technical review only, owner decision pending.",
+   "variants": [
+    {
+     "quality": "low",
+     "sha256": "1ce640c3c1dc71bc954be2d53483614b6abb0279c68849bc9d6d46998237a666",
+     "bytes": 364616,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/1ce640c3c1dc71bc954be2d53483614b6abb0279c68849bc9d6d46998237a666.webp",
+     "width": 1280,
+     "height": 640
+    },
+    {
+     "quality": "standard",
+     "sha256": "1ba12ee29206a170ce63592e0b37f5f1c68156180bd51cf492326488e42058a3",
+     "bytes": 1069470,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/1ba12ee29206a170ce63592e0b37f5f1c68156180bd51cf492326488e42058a3.webp",
+     "width": 2048,
+     "height": 1024
+    },
+    {
+     "quality": "high",
+     "sha256": "f9381dd7f1a26ea1a55c818587bf84cb249bd8bcbcf8222a5a2d5f0e7b913df6",
+     "bytes": 3101608,
+     "url": "https://jpavia10.github.io/prometheus-media-worlds/a/f9381dd7f1a26ea1a55c818587bf84cb249bd8bcbcf8222a5a2d5f0e7b913df6.webp",
+     "width": 4096,
+     "height": 2048
     }
    ]
   }
