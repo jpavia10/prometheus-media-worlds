@@ -29,3 +29,11 @@ This repository is public (Joseph's decision, 12 Dec 2026). So:
 - No paid generation or hosting without Joseph's yes.
 - A world painting keeps the town's three-layer format (painting, depth, lights). Plates must match the town contract (docs/town/town-contract.v1.json in prometheus-hub).
 - Nothing goes into the town until it has passed the Hub's visual review.
+
+## Atlas restoration candidate
+
+The 51 optional remasters use stable scene IDs and the original logical 1774 × 887 frame. The city remains a separate Hub asset. Each row carries the upstream source digest, a distinct digest of the current Hub fallback, the master archive and internal filename, measured anchor and registration regions, and the PR commit supplying the high tier. The 8192 × 4096 PNGs are registered composites from 1774 × 887 scenes, additional detail studies, material transfer and texture synthesis. Dimensions alone say nothing about native detail.
+
+The standard tier uses Sharp 0.35.6 directly on each verified PNG with Lanczos3, 2048 × 1024, quality 84 and 4:2:0. The high tier preserves the PR's exact 4096 × 2048 WebP or JPEG bytes. Revisions are immutable. The existing Observatory pilot remains separate. No masters or private records are distributed in this pack.
+
+Run `node tools/check.mjs` and `python3 tools/check-atlas.py` here. Pass the directory containing the nine original ZIPs as an argument to the Python check to verify all master digests, dimensions and archived provenance. Keep previews opt-in until public retrieval, independent review and owner acceptance. Publishing this branch alone leaves the Hub fallback unchanged.
