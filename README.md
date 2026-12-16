@@ -42,6 +42,10 @@ Run `node tools/check.mjs` and `python3 tools/check-atlas.py` here. Pass the dir
 
 The Hub draft [#120](https://github.com/jpavia10/prometheus-hub/pull/120) uses 42 original public illustrations with three WebP sizes each. ImageMagick 7.1.1-43 reads the unmodified 1774 × 887 PNG, strips metadata and writes WebP method 5. Low uses 896 × 448 at quality 78, phone uses 1280 × 640 at 83 and desktop retains 1774 × 887 at 86. The archival 8192 × 4096 versions are separate enlargements in the private archive. This pack contains no personal photographs or private records.
 
-The 11,124-byte JSON cue map is authored in the original pixel space. Points and paths approximate windows, flames, water, foliage, reflections and sound anchors. These 2D panoramas have no measured depth. The neutral gateways stay still. A missing cue map leaves the picture usable. A missing picture leaves the Hub's text and existing app routes available.
+The initial 11,124-byte JSON cue map is authored in the original pixel space. Points and paths approximate windows, flames, water, foliage, reflections and sound anchors. These 2D panoramas have no measured depth. The neutral gateways stay still. A missing cue map leaves the picture usable. A missing picture leaves the Hub's text and existing app routes available.
 
 Run `node tools/check.mjs` for the complete audit, including the shared manifest pin. Independent visual review and the release decision remain outstanding. Publishing media does not activate rooms, applications or the shared runtime.
+
+### Theatre review · 16 December 2026
+
+The active map in the paired Hub preview is `worlds/interior-cues@2` (14,120 bytes). Its coordinates use the original 1774 × 887 plate. The original @1 object remains available. The six Theatre rooms have hand-traced aperture and water corrections. Rain columns limit work to the horizontal spans of the openings. The aperture still clips every drop. Mythos adds islands, the enamel coast, two descending streams and haze within the arch. All other rooms and all picture bytes are unchanged. These are artist estimates. Independent visual acceptance is open.

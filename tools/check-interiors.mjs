@@ -5,9 +5,9 @@ import fs from "node:fs";
 import {createHash} from "node:crypto";
 const pack=JSON.parse(fs.readFileSync("pack.json"));
 const rows=pack.assets.filter(r=>r.id.startsWith("worlds/interior-"));
-assert.equal(rows.length,43);
+assert.equal(rows.length,44);
 assert.equal(createHash("sha256").update(JSON.stringify(rows)).digest("hex"),
-  "a4443968e49944927f3f76c8644a83735c4ecfdd03bcd0a140ed670ef0c4b6f4","Hub pin mismatch");
+  "cfe0a3d78ee87824432934d7bf9d0192af0d967cd30d22e2015220abc5063c4b","Hub pin mismatch");
 const read=(v,ext)=>{
   const path="a/"+v.sha256+"."+ext;
   assert.equal(v.url,pack.base+path);
@@ -16,7 +16,9 @@ const read=(v,ext)=>{
   assert.equal(createHash("sha256").update(b).digest("hex"),v.sha256);
   return b;
 };
-const cues=rows.find(r=>r.id==="worlds/interior-cues@1");
+const old=rows.find(r=>r.id==="worlds/interior-cues@1");
+const before=JSON.parse(read(old.variants[0],"json")).rooms;
+const cues=rows.find(r=>r.id==="worlds/interior-cues@2");
 assert.equal(cues.mime,"application/json");
 assert.equal(cues.variants.length,1);
 assert(cues.variants[0].bytes<=32768);
@@ -26,6 +28,15 @@ assert.deepEqual(logicalSize,[1774,887]);
 assert.equal(Object.keys(rooms).length,42);
 let count=0,total=0;
 for(const [k,mask] of Object.entries(rooms)){
+  if(["dionysia","games","piano","mythos","calliope","orpheus"].includes(k)){
+    assert.ok(mask.rainColumns.length>=1&&mask.rainColumns.length<=4);
+    let last=0;
+    for(const [left,right] of mask.rainColumns){
+      assert.ok(left>=last&&right>left&&right<=1774,k);last=right;
+    }
+    for(const [x,y,rx,ry] of mask.mistBanks??[])assert.ok(x>0&&x<1774&&y>0&&y<887&&rx>0&&ry>0);
+    for(const [x,y,u,v,width] of mask.flows)assert.ok(u>=0&&u<=1774&&v>y&&v<=887&&width>0,k);
+  }else assert.deepEqual(mask,before[k]);
   assert.match(k,/^[a-z][a-z0-9-]*$/);
   const row=rows.find(r=>r.id==="worlds/interior-"+k+"@1");
   assert.equal(row.mime,"image/webp");
@@ -42,7 +53,7 @@ for(const [k,mask] of Object.entries(rooms)){
     assert(b.length<[180000,420000,780000][i]);
     count++;total+=b.length;
   }
-  for(const path of [mask.openings,...mask.pools])assert.match(path,/^[MmZzLlHhVvCcSsQqTtAa0-9,. +\-]*$/);
+  for(const path of [mask.openings,...mask.pools,...(mask.islands??[])])assert.match(path,/^[MmZzLlHhVvCcSsQqTtAa0-9,. +\-]*$/);
   for(const [x,y] of [...mask.lamps,...mask.glints,...mask.flows,...mask.foliage,...(mask.audio?[mask.audio]:[])])
     assert(x>=0&&x<=1774&&y>=0&&y<=887,k);
 }
