@@ -24,3 +24,4 @@ for (const name of listed.keys()) errors.push(`${name}: listed in pack.json but 
 for (const top of fs.readdirSync(".")) if (!["a", "pack.json", "README.md", "index.html", "robots.txt", ".nojekyll", ".github", ".git", "tools"].includes(top)) errors.push(`${top}: unexpected file at the top level`);
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log(`MEDIA_OK ${files.length} files, ${pack.assets.length} assets`);
+await import("./check-interiors.mjs");
